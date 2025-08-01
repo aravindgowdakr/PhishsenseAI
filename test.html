@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Test</title>
+</head>
+<body>
+    <h1>Testing Buttons</h1>
+    <button id="fetchAlertsButton">Fetch My Alerts</button>
+    <button id="fetchScanHistoryButton">Fetch Scan History</button>
+    <div id="alertsList">Alerts will appear here</div>
+    <div id="scanHistoryList">History will appear here</div>
+    <div id="userIdDisplay">User ID will appear here</div>
+
+    <script>
+        // Simple test
+        const fetchAlertsButton = document.getElementById('fetchAlertsButton');
+        const fetchScanHistoryButton = document.getElementById('fetchScanHistoryButton');
+        const alertsList = document.getElementById('alertsList');
+        const scanHistoryList = document.getElementById('scanHistoryList');
+
+        fetchAlertsButton.addEventListener('click', () => {
+            console.log('Fetch Alerts clicked!');
+            alertsList.innerHTML = 'Alerts button works!';
+        });
+
+        fetchScanHistoryButton.addEventListener('click', () => {
+            console.log('Fetch History clicked!');
+            scanHistoryList.innerHTML = 'History button works!';
+        });
+
+        console.log('Test page loaded');
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishSense AI - Secure Your Links</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span> PhishSense AI
+            </div>
+            <!-- Theme Toggle Button and User ID -->
+            <div class="header-right-controls">
+                <div id="userIdDisplay"></div>
+                <button id="themeToggleButton"></button> <!-- Button text set by JS -->
+            </div>
+        </header>
+
+        <!-- Main Page Content -->
+        <div id="mainPage">
+            <main class="main-content">
+                <section class="input-section">
+                    <h2 class="section-title"><span class="icon">🔍</span> Scan a URL for Phishing</h2>
+                    <label for="urlInput" class="text-gray-700 font-semibold text-lg sr-only">Enter URL to Check:</label>
+                    <input type="text" id="urlInput" placeholder="e.g., https://safe-bank.com/login-verify?user=..." class="url-input">
+                    <button id="checkButton" class="check-button">Analyze URL</button>
+                    <div id="loadingIndicator" class="loading-indicator">Analyzing URL...</div>
+                </section>
+
+                <!-- Result Section -->
+                <section class="result-section">
+                    <h2 class="section-title"><span class="icon">📊</span> Analysis Result</h2>
+                    <div id="resultBox" class="result-box">
+                        <p>Enter a URL above to get a detailed security analysis.</p>
+                    </div>
+                </section>
+
+                <section class="input-section">
+                    <h2 class="section-title"><span class="icon">💡</span> AI-Powered URL Insight</h2>
+                    <label for="aiUrlInput" class="text-gray-700 font-semibold text-lg sr-only">Enter URL for AI Insight:</label>
+                    <input type="text" id="aiUrlInput" placeholder="e.g., https://example.com/product-info" class="url-input">
+                    <button id="aiLookupButton" class="check-button">Get AI Insight</button>
+                    <div id="aiLoadingIndicator" class="loading-indicator">Getting AI Insight...</div>
+                    <div id="aiLookupOutput" class="ai-lookup-output">
+                        <p>Enter a URL and click "Get AI Insight" to learn more about it.</p>
+                    </div>
+                </section>
+
+                <section class="alerts-section">
+                    <h2 class="section-title"><span class="icon">🔔</span> Your Alerts</h2>
+                    <div id="alertsList" class="alerts-list">
+                        <p class="no-alerts">No alerts found. Click "Fetch My Alerts" to check.</p>
+                    </div>
+                    <button id="fetchAlertsButton" class="check-button mt-4">Fetch My Alerts</button>
+                </section>
+
+                <!-- New Section for URL Scan History -->
+                <section class="scan-history-section">
+                    <h2 class="section-title"><span class="icon">📜</span> Your URL Scan History</h2>
+                    <div id="scanHistoryList" class="scan-history-list">
+                        <p class="no-history">No scan history found. Analyze a URL to add to history.</p>
+                    </div>
+                    <button id="fetchScanHistoryButton" class="check-button mt-4">Fetch Scan History</button>
+                </section>
+
+                <section class="advanced-features-section">
+                    <h2 class="section-title"><span class="icon">⚙️</span> Advanced Features (Requires Backend Integration)</h2>
+
+                    <div class="feature-block">
+                        <h3>AI Email Rewriter for Safe Responses</h3>
+                        <p>This feature would use advanced AI to help you craft safe replies or summarize suspicious emails. Instead of risking a direct interaction, the AI could:</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 ml-4">
+                            <li>Suggest a safe, generic reply (e.g., "I'm unable to process this request at this time. Please contact me via official channels.").</li>
+                            <li>Reformat a suspicious email's content into a concise, safe summary, highlighting key information without exposing you to malicious links or content.</li>
+                        </ul>
+                        <textarea id="emailContentInput" rows="4" placeholder="Paste suspicious email content here (e.g., full email, or just a suspicious link)..." class="url-input mt-4"></textarea>
+                        <button id="rewriteEmailButton" class="mt-4">Suggest Safe Reply / Summarize</button>
+                        <div id="emailRewriteOutput" class="email-rewriter-output hidden"></div>
+                        <div id="emailRewriteLoading" class="loading-indicator" style="display: none;">Rewriting email...</div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h2 class="section-title"><span class="icon">ℹ️</span> About PhishSense AI</h2>
+                    <p>PhishSense AI is dedicated to enhancing your online security by providing intelligent analysis of URLs. Our goal is to empower users with the knowledge to identify and avoid phishing scams, protecting sensitive information and maintaining digital safety.</p>
+                    <p>We believe in a multi-layered approach to security, combining advanced AI with user education and community intelligence. While this demo showcases client-side capabilities, a complete PhishSense AI solution would involve robust backend systems for comprehensive threat detection and real-time protection.</p>
+                </section>
+            </main>
+            <footer class="footer">
+                &copy; 2025 PhishSense AI. All rights reserved.
+            </footer>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
